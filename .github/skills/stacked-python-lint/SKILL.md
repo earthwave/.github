@@ -107,7 +107,10 @@ and discuss any change to the public API or user-facing behavior.
   the CI check, or introduce a baseline or broad suppression without explicit
   approval. If the user approves an incremental baseline, document its exact
   scope and verify that new findings still fail.
-
+- where possible sanitise the use of `str` and `Path` arguments. Prefer working with `Path` arguments but allow `Path | str` at the method signatures where this simplifies updates.
+- avoid using `Any` where possible. Favour more precise typehints when available, but it is OK to use `Any` when the flexibility is required. For example, it is OK to use `Any` for dictionary fields.
+- prefer suppression of violations over casting values to new datastructures.
+- prefer suppression of violations over AssertionError checks.
 ### Arid, Import Linter, Deptry and Vulture
 
 - Apply the current template's Arid settings and refactor real duplication
