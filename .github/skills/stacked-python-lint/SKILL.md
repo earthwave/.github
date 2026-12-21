@@ -15,10 +15,11 @@ copy this skill's examples, versions, exclusions, or contracts blindly.
    instructions, Python versions, packaging, lockfiles, tests, and CI/release
    workflows. Do not overwrite or commit unrelated changes.
 2. Compare the **current** default branch of `earthwave/python-template` with
-   the target's `pyproject.toml`, Ruff configuration, workflows and
-   `.pre-commit-config.yaml`. Also inspect the shared Ruff workflow used by the
-   template. Record the template revision and relevant differences. Use the
-   versions and rules current at the time, not versions from an old migration.
+   the target's `pyproject.toml`, Renovate configuration, Ruff configuration,
+   workflows and `.pre-commit-config.yaml`. Also inspect the shared Ruff workflow
+   and Renovate uv preset used by the template. Record the template revision
+   and relevant differences. Use the versions and rules current at the time,
+   not versions from an old migration.
 3. Inventory the template's tools, including uv, Ruff, Pydoclint, ty, Arid,
    Import Linter, Deptry, Vulture and prek. Check for additional tools in the
    current template. Identify existing configuration that already satisfies
@@ -67,6 +68,14 @@ and discuss any change to the public API or user-facing behavior.
   authentication and never copy credentials into source, logs or images.
   Validate a source and wheel build, package contents, and version selection;
   do not publish or create tags merely to test a release workflow.
+- Add the template's root `renovate.json` extending the shared Earthwave uv
+  preset, adapting existing configuration rather than overwriting it. Check
+  for overlapping Dependabot or other update jobs and ask the user before
+  disabling them. Verify the Renovate app and private-registry access are
+  configured, and report any unverified setup; never add credentials to files.
+  Check whether legacy exact uv constraint dependencies block automated
+  upgrades; discuss removing redundant pins while retaining the tested lockfile
+  and any intentional package requirements.
 - Structure changed workflows like the current template, while retaining
   necessary project-specific secrets, runners, GPU needs and release steps.
   A distroless uv image has no shell: use a verified shell-capable image for
@@ -130,8 +139,9 @@ running hooks. Do not install Git hooks automatically without user approval.
 - For each branch, run the new check, affected tests, earlier enabled checks,
   and lockfile validation. On the final branch, run the complete test suite,
   all enabled lint checks, hook configuration validation and hooks, plus a
-  package build. Parse modified workflow YAML and verify command/image
-  assumptions; a local check is not a substitute for an actual CI run.
+  package build. Validate Renovate configuration and parse modified workflow
+  YAML; verify command/image assumptions. A local check is not a substitute for
+  an actual CI or dependency-bot run.
 - Check clean status, branch ancestry and one coherent commit per tool. If the
   user requests pushing, push without force and verify the remote branch tips
   and upstreams. Create PRs only when requested.
