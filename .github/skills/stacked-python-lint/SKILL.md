@@ -57,6 +57,10 @@ build and pass its own enabled checks; do not depend on fixes introduced by a
 later branch. When resolving a finding requires a behavioral change, test it
 and discuss any change to the public API or user-facing behavior.
 
+### General approach
+
+- Do not remove or rewrite comment text unless there has been a functional update that makes the existing text no longer valid.
+
 ### uv and workflows
 
 - Preserve the package name, import paths, Python support, entry points,
