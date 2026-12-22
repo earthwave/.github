@@ -57,6 +57,12 @@ build and pass its own enabled checks; do not depend on fixes introduced by a
 later branch. When resolving a finding requires a behavioral change, test it
 and discuss any change to the public API or user-facing behavior.
 
+### Comments
+
+- Leave existing comments unchanged: same text, wrapping, punctuation, and position.
+- Do not rephrase, reformat, move, add, or delete comments except when required as part of linting or style cleanup for tools to pass.
+- Change a comment only when the same edit changes the code or workflow behavior that comment describes, and the old text would then be factually wrong. Update only that comment, and only as much as needed to make it accurate again.
+
 ### uv and workflows
 
 - Preserve the package name, import paths, Python support, entry points,
